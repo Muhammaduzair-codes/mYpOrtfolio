@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A responsive portfolio frame inspired by the supplied wireframes.">
+  <title>Portfolio Frame</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#intro" aria-label="Go to introduction">U<span>.</span></a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#build">Build</a>
+      <a href="#stack">Stack</a>
+      <a href="#education">Education</a>
+      <a href="#intro">Intro</a>
+    </nav>
+    <a class="contact-link" href="mailto:hello@example.com">Contact</a>
+  </header>
+
+  <main class="page">
+    <!-- BUILD: desktop 4-column cards; responsive 2-column/mobile layout -->
+    <section class="section-frame build-frame" id="build">
+      <div class="section-heading">
+        <span class="section-index">01 / SELECTED WORK</span>
+        <h1>Things I <em>build.</em></h1>
+        <p>A selection of projects, experiments and ideas brought to life.</p>
+      </div>
+      <div class="build-grid">
+        <a class="project-card" href="#project-01"><span class="card-number">01</span><span class="card-title">Portfolio</span><span class="card-action">↗</span></a>
+        <a class="project-card" href="#project-02"><span class="card-number">02</span><span class="card-title">Taleem Portal</span><span class="card-action">↗</span></a>
+        <a class="project-card" href="#project-03"><span class="card-number">03</span><span class="card-title">Coffee Bliss</span><span class="card-action">↗</span></a>
+        <a class="project-card" href="#project-04"><span class="card-number">04</span><span class="card-title">Legend Clothes</span><span class="card-action">↗</span></a>
+        <a class="project-card" href="#project-05"><span class="card-number">05</span><span class="card-title">Exam Board Hub</span><span class="card-action">↗</span></a>
+        <a class="project-card" href="#project-06"><span class="card-number">06</span><span class="card-title">Web Experiments</span><span class="card-action">↗</span></a>
+        <a class="project-card" href="#project-07"><span class="card-number">07</span><span class="card-title">UI Concepts</span><span class="card-action">↗</span></a>
+        <a class="project-card project-more" href="#stack"><span class="card-title">Explore all</span><span class="card-action">→</span></a>
+      </div>
+    </section>
+
+    <!-- STACK: left-side list with hover reveal; right-side compact skill grid -->
+    <section class="section-frame stack-frame" id="stack">
+      <div class="section-heading">
+        <span class="section-index">02 / TOOLKIT</span>
+        <h2>My <em>stack.</em></h2>
+        <p>Tools I use to turn ideas into useful experiences.</p>
+      </div>
+      <div class="stack-layout">
+        <div class="stack-list">
+          <a class="stack-item" href="#html"><span>01</span> HTML <b>↗</b><span class="hover-note">Semantic page structure</span></a>
+          <a class="stack-item" href="#css"><span>02</span> CSS <b>↗</b><span class="hover-note">Layouts, styling & responsive design</span></a>
+          <a class="stack-item" href="#javascript"><span>03</span> JavaScript <b>↗</b><span class="hover-note">Interactive browser experiences</span></a>
+          <a class="stack-item" href="#design"><span>04</span> UI Design <b>↗</b><span class="hover-note">Clean visual systems and interfaces</span></a>
+          <a class="stack-item" href="#git"><span>05</span> Git & GitHub <b>↗</b><span class="hover-note">Version control and collaboration</span></a>
+          <a class="stack-item" href="#office"><span>06</span> MS Office <b>↗</b><span class="hover-note">Documents, spreadsheets and slides</span></a>
+        </div>
+        <aside class="stack-summary">
+          <span class="mini-label">CURRENT FOCUS</span>
+          <div class="stack-badges"><span>Frontend</span><span>Web UI</span><span>Learning</span></div>
+          <div class="summary-rule"></div>
+          <p>I enjoy learning by building. Each project is an opportunity to improve my problem-solving and design skills.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- EDUCATION: three cards on desktop, stacked on narrow screens -->
+    <section class="section-frame education-frame" id="education">
+      <div class="section-heading">
+        <span class="section-index">03 / BACKGROUND</span>
+        <h2>Education & <em>growth.</em></h2>
+        <p>The milestones behind my learning journey.</p>
+      </div>
+      <div class="education-grid">
+        <article class="education-card">
+          <span class="education-year">2022 — 2024</span>
+          <div class="education-symbol">01</div>
+          <h3>Matriculation</h3>
+          <p>The Educators</p>
+          <span class="education-type">FOUNDATION</span>
+        </article>
+        <article class="education-card featured">
+          <span class="education-year">2024 — 2026</span>
+          <div class="education-symbol">02</div>
+          <h3>Intermediate</h3>
+          <p>Army Public College</p>
+          <span class="education-type">PRE-UNIVERSITY</span>
+        </article>
+        <article class="education-card">
+          <span class="education-year">2026 — PRESENT</span>
+          <div class="education-symbol">03</div>
+          <h3>Computer Science</h3>
+          <p>DHA Suffa University</p>
+          <span class="education-type">UNDERGRADUATE</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- INTRO: wide content panel with profile/sidebar panel -->
+    <section class="intro-layout" id="intro">
+      <div class="section-frame intro-main">
+        <div class="intro-top">
+          <span class="section-index">04 / A LITTLE ABOUT ME</span>
+          <span class="availability"><i></i> OPEN TO OPPORTUNITIES</span>
+        </div>
+        <div class="intro-copy">
+          <p class="eyebrow">HELLO, I'M</p>
+          <h2>Muhammad<br><em>Uzair.</em></h2>
+          <p class="intro-description">A computer science student, frontend developer and creative learner. I like building thoughtful digital experiences and expressing ideas through design.</p>
+          <a class="outline-button" href="mailto:hello@example.com">Let's connect <span>↗</span></a>
+        </div>
+        <div class="intro-bottom">
+          <span>BASED IN KARACHI, PAKISTAN</span>
+          <span>DESIGN · CODE · LEARN</span>
+        </div>
+      </div>
+      <aside class="section-frame profile-panel">
+        <div class="profile-top"><span class="profile-dot"></span><span class="profile-dot"></span></div>
+        <div class="profile-mark">U<span>.</span></div>
+        <div class="profile-details">
+          <span class="mini-label">PROFILE</span>
+          <h3>Curious by nature.<br>Builder by practice.</h3>
+          <p>Focused on frontend development, creative problem-solving and continuous learning.</p>
+          <div class="profile-tags"><span>HTML / CSS</span><span>JavaScript</span><span>Creative</span></div>
+        </div>
+        <div class="profile-footer"><span>PORTFOLIO FRAME</span><span>2026</span></div>
+      </aside>
+    </section>
+
+    <footer class="footer"><span>© 2026 Muhammad Uzair</span><span>Made with HTML & CSS</span></footer>
+  </main>
+</body>
+</html>

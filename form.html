@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Portfolio Form section</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: #fafaf8; color: #111; font-family: Arial, sans-serif; overflow-x: hidden; }
+  .hero { width: 100%; height: 100vh; height: 100svh; position: relative; overflow: hidden; }
+  #canvas { width: 100%; height: 100%; display: block; cursor: none; }
+  .text { position: absolute; left: 5%; top: 40%; z-index: 2; pointer-events: none; max-width: 90%; }
+  .text h1 { font-size: clamp(30px, 4vw, 52px); line-height: 0.92; font-weight: 900; text-transform: uppercase; margin: 0; }
+  .text h1 span { color: #c9a86a; }
+  .hero-cta {
+    display: inline-block;
+    margin-top: 26px;
+    pointer-events: auto;
+    padding: 13px 26px;
+    background: #111;
+    color: #fafaf8;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border: 1px solid #111;
+    transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+  }
+  .hero-cta:hover {
+    background: #c9a86a;
+    border-color: #c9a86a;
+    color: #111;
+    transform: translateY(-2px);
+  }
+  .hint { position: absolute; bottom: 20px; left: 5%; opacity: 0.4; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; pointer-events: none; }
+
+  /* Contact Section (Pure HTML & CSS) */
+  .contact {
+    min-height: 100vh;
+    padding: 96px 5%;
+    background: #fafaf8;
+    border-top: 1px solid rgba(17, 17, 17, 0.1);
+    display: flex;
+    align-items: center;
+  }
+  .contact-container {
+    width: 100%;
+    max-width: 1160px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 64px;
+    align-items: start;
+  }
+  .contact-eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #c9a86a;
+    margin: 0 0 14px;
+  }
+  .contact-title {
+    font-size: 46px;
+    line-height: 0.95;
+    font-weight: 900;
+    text-transform: uppercase;
+    margin: 0 0 20px;
+  }
+  .contact-title span { color: #c9a86a; }
+  .contact-desc {
+    font-size: 15px;
+    line-height: 1.65;
+    color: rgba(17, 17, 17, 0.68);
+    max-width: 420px;
+    margin: 0 0 36px;
+  }
+  .contact-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(17, 17, 17, 0.12);
+  }
+  .contact-meta-item span {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(17, 17, 17, 0.45);
+    margin-bottom: 4px;
+  }
+  .contact-meta-item a,
+  .contact-meta-item p {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: #111;
+    text-decoration: none;
+  }
+  .contact-meta-item a:hover { color: #c9a86a; }
+
+  .contact-form {
+    background: #ffffff;
+    border: 1px solid rgba(17, 17, 17, 0.1);
+    padding: 40px;
+    box-shadow: 0 18px 45px rgba(17, 17, 17, 0.04);
+  }
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .form-group {
+    margin-bottom: 22px;
+  }
+  .form-group label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: #111;
+    margin-bottom: 8px;
+  }
+  .form-group input,
+  .form-group textarea {
+    width: 100%;
+    padding: 13px 14px;
+    font-family: inherit;
+    font-size: 14px;
+    color: #111;
+    background: #fafaf8;
+    border: 1px solid rgba(17, 17, 17, 0.18);
+    outline: none;
+    transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  }
+  .form-group textarea {
+    min-height: 135px;
+    resize: vertical;
+  }
+  .form-group input::placeholder,
+  .form-group textarea::placeholder {
+    color: rgba(17, 17, 17, 0.38);
+  }
+  .form-group input:hover,
+  .form-group textarea:hover {
+    border-color: rgba(17, 17, 17, 0.4);
+  }
+  .form-group input:focus,
+  .form-group textarea:focus {
+    background: #ffffff;
+    border-color: #c9a86a;
+    box-shadow: 0 0 0 3px rgba(201, 168, 106, 0.18);
+  }
+  .form-actions {
+    display: flex;
+    gap: 14px;
+  }
+  .form-submit,
+  .form-reset {
+    padding: 15px 28px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2.2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+  }
+  .form-submit {
+    flex: 1;
+    background: #111;
+    color: #fafaf8;
+    border: 1px solid #111;
+  }
+  .form-submit:hover {
+    background: #c9a86a;
+    border-color: #c9a86a;
+    color: #111;
+    transform: translateY(-2px);
+  }
+  .form-reset {
+    background: transparent;
+    color: #111;
+    border: 1px solid rgba(17, 17, 17, 0.28);
+  }
+  .form-reset:hover {
+    border-color: #111;
+    background: rgba(17, 17, 17, 0.05);
+    transform: translateY(-2px);
+  }
+  .form-submit:active,
+  .form-reset:active {
+    transform: translateY(0);
+  }
+
+  .form-success {
+    display: none;
+    margin-bottom: 22px;
+    padding: 16px 18px;
+    background: rgba(201, 168, 106, 0.14);
+    border-left: 3px solid #c9a86a;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #111;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  #sent:target { display: flex; }
+  .form-success a {
+    color: #111;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 859px) and (orientation: portrait) {
+    .text { top: 7%; }
+    .text h1 { font-size: clamp(28px, 8vw, 42px); }
+    .hero-cta { margin-top: 18px; padding: 11px 22px; }
+    .hint { bottom: 14px; }
+  }
+  @media (max-height: 520px) and (orientation: landscape) {
+    .text { top: 18%; }
+    .text h1 { font-size: 28px; }
+    .hero-cta { margin-top: 14px; padding: 10px 20px; }
+  }
+  @media (max-width: 860px) {
+    .contact { padding: 72px 5%; }
+    .contact-container { grid-template-columns: 1fr; gap: 40px; }
+    .contact-title { font-size: 34px; }
+    .contact-form { padding: 28px 22px; }
+    .form-row { grid-template-columns: 1fr; gap: 0; }
+    .form-actions { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+<div class="hero" id="hero">
+  <canvas id="canvas"></canvas>
+  <div class="text">
+    <h1>I BUILD DIGITAL<br>EXPERIENCES THAT<br><span>FEEL ALIVE.</span></h1>
+    <a href="#contact" class="hero-cta">Get In Touch</a>
+  </div>
+  <div class="hint">Move mouse to reveal armor</div>
+</div>
+
+<section class="contact" id="contact" aria-labelledby="contact-title">
+  <div class="contact-container">
+    <div class="contact-info">
+      <p class="contact-eyebrow">Contact</p>
+      <h2 class="contact-title" id="contact-title">LET'S BUILD<br>SOMETHING<br><span>REMARKABLE.</span></h2>
+      <p class="contact-desc">Have a project in mind, a creative collaboration, or just want to say hello? Fill out the form and I will get back to you soon.</p>
+      <div class="contact-meta">
+        <div class="contact-meta-item">
+          <span>Email</span>
+          <a href="mailto:hello@example.com">muhammaduzairasghar166@gmail.com</a>
+        </div>
+        <div class="contact-meta-item">
+          <span>Availability</span>
+          <p>Open for select freelance &amp; full-time roles</p>
+        </div>
+      </div>
+    </div>
+
+    <form class="contact-form" action="#sent" method="get">
+      <div class="form-success" id="sent" role="status">
+        <span>Thank you! Your message has been prepared for sending.</span>
+        <a href="#contact">Reset</a>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" placeholder="Your full name" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="subject">Subject</label>
+        <input type="text" id="subject" name="subject" placeholder="Project inquiry, collaboration..." required>
+      </div>
+      <div class="form-group">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" placeholder="Tell me about your project, timeline, and goals..." required></textarea>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="form-submit">Send Message</button>
+        <button type="reset" class="form-reset">Clear All</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<script>
+const IMAGE_1 = "suit.jpg";
+const IMAGE_2 = "armor.jpg";
+
+const canvas = document.getElementById('canvas');
+const ctx = canvas.getContext('2d');
+const hero = document.getElementById('hero');
+let w, h, dpr = 1, mouse = {x: -1000, y: -1000}, smooth = {x: -1000, y: -1000}, inside = false;
+let img1 = new Image(), img2 = new Image();
+img1.src = IMAGE_1; img2.src = IMAGE_2;
+
+function resize() {
+  w = hero.clientWidth;
+  h = hero.clientHeight;
+  dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.round(w * dpr);
+  canvas.height = Math.round(h * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+resize(); window.addEventListener('resize', resize);
+
+let loaded = 0;
+img1.onload = img2.onload = () => { loaded++; if(loaded===2) requestAnimationFrame(loop); };
+
+hero.addEventListener('mousemove', e => {
+  const r = hero.getBoundingClientRect();
+  mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; inside = true;
+});
+hero.addEventListener('mouseleave', () => inside = false);
+hero.addEventListener('touchstart', e => {
+  const r = hero.getBoundingClientRect();
+  mouse.x = e.touches[0].clientX - r.left; mouse.y = e.touches[0].clientY - r.top;
+  smooth.x = mouse.x; smooth.y = mouse.y; inside = true;
+}, {passive:true});
+hero.addEventListener('touchmove', e => {
+  const r = hero.getBoundingClientRect();
+  mouse.x = e.touches[0].clientX - r.left; mouse.y = e.touches[0].clientY - r.top; inside = true;
+}, {passive:true});
+
+function cover(img) {
+  const ratio = img.width / img.height;
+  let dh, dw, x, y;
+  if (w < 860 && w < h) {
+    dh = Math.min(h * 0.56, w * 0.98);
+    dw = dh * ratio;
+    x = (w - dw) / 2;
+    y = h - dh;
+  } else {
+    dh = h * 0.95;
+    dw = dh * ratio;
+    x = dw <= w ? w - dw : Math.min(0, w * 0.62 - dw * 0.5);
+    y = h - dh;
+  }
+  return { x, y, w: dw, h: dh };
+}
+
+function loop(t) {
+  smooth.x += (mouse.x - smooth.x) * 0.09;
+  smooth.y += (mouse.y - smooth.y) * 0.09;
+  ctx.clearRect(0, 0, w + 1, h + 1);
+  let c1 = cover(img1); ctx.drawImage(img1, c1.x, c1.y, c1.w, c1.h);
+  if (!inside) { requestAnimationFrame(loop); return; }
+
+  const scale = Math.min(1, Math.max(0.5, Math.min(w, h) / 680));
+  const baseR = 200 * scale;
+  const innerR = 90 * scale;
+  const outerR = 270 * scale;
+
+  let points = [];
+  for (let i = 0; i < 14; i++) {
+    let ang = (i / 14) * Math.PI * 2;
+    let r = baseR + Math.sin(ang * 2.3 + t * 0.0015) * 24 * scale + Math.cos(ang * 1.8 - t * 0.002) * 18 * scale;
+    points.push({ x: smooth.x + Math.cos(ang) * r, y: smooth.y + Math.sin(ang) * r });
+  }
+
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(points[0].x, points[0].y);
+  for (let i = 0; i < points.length; i++) {
+    let cur = points[i], nxt = points[(i+1) % points.length];
+    let mx = (cur.x + nxt.x) / 2, my = (cur.y + nxt.y) / 2;
+    if (i === 0) ctx.lineTo(mx, my); else ctx.quadraticCurveTo(cur.x, cur.y, mx, my);
+  }
+  ctx.closePath(); ctx.clip();
+  let c2 = cover(img2); ctx.drawImage(img2, c2.x, c2.y, c2.w, c2.h);
+  ctx.globalCompositeOperation = 'destination-in';
+  let grad = ctx.createRadialGradient(smooth.x, smooth.y, innerR, smooth.x, smooth.y, outerR);
+  grad.addColorStop(0, 'black'); grad.addColorStop(1, 'transparent');
+  ctx.fillStyle = grad; ctx.fillRect(smooth.x - outerR, smooth.y - outerR, outerR * 2, outerR * 2);
+  ctx.restore();
+  requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
